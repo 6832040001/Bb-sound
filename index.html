@@ -1,14 +1,18 @@
 <!DOCTYPE html>
 <html lang="th">
+
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <title>Acoustic Omnichord Guitar & Ukulele Studio</title>
 
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Outfit:wght@400;500;600;700;800&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Outfit:wght@400;500;600;700;800&family=Prompt:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
 
   <style>
     /* ==========================================================================
@@ -21,7 +25,7 @@
       --bg-card-hover: #222733;
       --border-subtle: rgba(255, 255, 255, 0.08);
       --border-focus: rgba(217, 119, 54, 0.45);
-      
+
       --copper: #d97736;
       --copper-light: #f59e0b;
       --copper-glow: rgba(217, 119, 54, 0.35);
@@ -55,7 +59,7 @@
 
     body {
       background-color: var(--bg-base);
-      background-image: 
+      background-image:
         radial-gradient(circle at 50% 0%, rgba(217, 119, 54, 0.12) 0%, transparent 60%),
         radial-gradient(circle at 100% 100%, rgba(180, 83, 9, 0.08) 0%, transparent 50%),
         linear-gradient(180deg, #0c0e12 0%, #11141b 100%);
@@ -243,7 +247,8 @@
       transition: all 0.15s;
     }
 
-    .piano-jump-btn:hover, .piano-jump-btn.active {
+    .piano-jump-btn:hover,
+    .piano-jump-btn.active {
       background: rgba(168, 85, 247, 0.25);
       border-color: #c084fc;
       color: #fff;
@@ -509,9 +514,11 @@
       .chords-and-plate-grid {
         grid-template-columns: 1fr;
       }
+
       .mobile-actions-grid {
         grid-template-columns: repeat(5, 1fr);
       }
+
       .mobile-btn .btn-sub {
         display: none;
       }
@@ -601,8 +608,15 @@
     }
 
     @keyframes pulseQueued {
-      0%, 100% { border-color: #3b82f6; }
-      50% { border-color: transparent; }
+
+      0%,
+      100% {
+        border-color: #3b82f6;
+      }
+
+      50% {
+        border-color: transparent;
+      }
     }
 
     /* SHORTCUT KEY BADGE PROMINENT DISPLAY */
@@ -704,7 +718,8 @@
       min-height: 120px;
     }
 
-    .strum-plate:active, .strum-plate.active-strum {
+    .strum-plate:active,
+    .strum-plate.active-strum {
       background: linear-gradient(160deg, rgba(217, 119, 54, 0.35), #242938);
       border-color: var(--copper);
       box-shadow: inset 0 0 24px rgba(217, 119, 54, 0.3);
@@ -820,12 +835,29 @@
       transition: all 0.08s ease;
     }
 
-    .string-line.string-6 { height: 4.8px; }
-    .string-line.string-5 { height: 4.0px; }
-    .string-line.string-4 { height: 3.2px; }
-    .string-line.string-3 { height: 2.5px; }
-    .string-line.string-2 { height: 1.8px; }
-    .string-line.string-1 { height: 1.2px; }
+    .string-line.string-6 {
+      height: 4.8px;
+    }
+
+    .string-line.string-5 {
+      height: 4.0px;
+    }
+
+    .string-line.string-4 {
+      height: 3.2px;
+    }
+
+    .string-line.string-3 {
+      height: 2.5px;
+    }
+
+    .string-line.string-2 {
+      height: 1.8px;
+    }
+
+    .string-line.string-1 {
+      height: 1.2px;
+    }
 
     .string-line.vibrating {
       background: linear-gradient(90deg, var(--copper-light), #fff, var(--copper-light)) !important;
@@ -834,12 +866,29 @@
     }
 
     @keyframes stringShake {
-      0% { transform: translateY(0); }
-      20% { transform: translateY(-3px); }
-      40% { transform: translateY(3px); }
-      60% { transform: translateY(-2px); }
-      80% { transform: translateY(1.5px); }
-      100% { transform: translateY(0); }
+      0% {
+        transform: translateY(0);
+      }
+
+      20% {
+        transform: translateY(-3px);
+      }
+
+      40% {
+        transform: translateY(3px);
+      }
+
+      60% {
+        transform: translateY(-2px);
+      }
+
+      80% {
+        transform: translateY(1.5px);
+      }
+
+      100% {
+        transform: translateY(0);
+      }
     }
 
     .string-status-pill {
@@ -1356,6 +1405,7 @@
     }
   </style>
 </head>
+
 <body>
 
   <div class="app-container">
@@ -1401,7 +1451,8 @@
       <!-- แท็บ 1: วางลิงก์ YouTube -->
       <div id="panelExtractYoutube">
         <div class="yt-input-row">
-          <input type="url" class="yt-url-input" id="ytUrlInput" placeholder="วางลิงก์ YouTube ที่นี่ เช่น https://www.youtube.com/watch?v=..." />
+          <input type="url" class="yt-url-input" id="ytUrlInput"
+            placeholder="วางลิงก์ YouTube ที่นี่ เช่น https://www.youtube.com/watch?v=..." />
           <button class="extract-action-btn" onclick="analyzeYoutubeUrl()">
             <span>🔍 วิเคราะห์เพลง</span>
           </button>
@@ -1412,10 +1463,14 @@
 
         <div class="cors-notice-box" id="ytCorsAlert" style="margin-top: 10px;">
           <div>
-            <strong>ℹ️ ข้อจำกัดด้านความปลอดภัยของเบราว์เซอร์ (CORS):</strong> ระบบหน้าเว็บ (Frontend) อย่างเดียวไม่สามารถดึงไฟล์เสียงจากลิงก์ YouTube โดยตรงได้ หากต้องการดึงเสียงจากลิงก์โดยตรงต้องใช้ระบบหลังบ้าน (<strong>Python + yt-dlp + Basic Pitch</strong>)
+            <strong>ℹ️ ข้อจำกัดด้านความปลอดภัยของเบราว์เซอร์ (CORS):</strong> ระบบหน้าเว็บ (Frontend)
+            อย่างเดียวไม่สามารถดึงไฟล์เสียงจากลิงก์ YouTube โดยตรงได้
+            หากต้องการดึงเสียงจากลิงก์โดยตรงต้องใช้ระบบหลังบ้าน (<strong>Python + yt-dlp + Basic Pitch</strong>)
           </div>
           <div>
-            💡 คุณสามารถกดปุ่ม <strong>"ทดลองเล่นเพลงตัวอย่าง (Demo)"</strong> ด้านบนเพื่อทดสอบระบบแกะโน้ตและเล่นอัตโนมัติได้ทันที หรือสลับไปที่แท็บ <strong>"อัปโหลดไฟล์เสียง (.mp3, .wav)"</strong> เพื่อแกะโน้ตจากไฟล์ในเครื่อง!
+            💡 คุณสามารถกดปุ่ม <strong>"ทดลองเล่นเพลงตัวอย่าง (Demo)"</strong>
+            ด้านบนเพื่อทดสอบระบบแกะโน้ตและเล่นอัตโนมัติได้ทันที หรือสลับไปที่แท็บ <strong>"อัปโหลดไฟล์เสียง (.mp3,
+              .wav)"</strong> เพื่อแกะโน้ตจากไฟล์ในเครื่อง!
           </div>
         </div>
       </div>
@@ -1424,9 +1479,13 @@
       <div id="panelExtractUpload" style="display: none;">
         <label class="upload-dropzone" for="audioFileInput">
           <span style="font-size: 1.8rem;">🎧</span>
-          <span style="font-weight: 700; color: #fff; font-size: 0.92rem;">คลิกเพื่อเลือกไฟล์เสียง (.mp3, .wav, .ogg, .m4a)</span>
-          <span style="font-size: 0.78rem; color: var(--text-muted);" id="uploadFileNameText">รองรับการวิเคราะห์ความถี่และแปลงเป็นตัวโน้ตบนเครื่องของคุณ 100% (ไม่ส่งไฟล์ออกนอกเครื่อง)</span>
-          <input type="file" id="audioFileInput" accept=".mp3,.wav,audio/mpeg,audio/wav,audio/*" style="display: none;" onchange="handleAudioFileUpload(event)" />
+          <span style="font-weight: 700; color: #fff; font-size: 0.92rem;">คลิกเพื่อเลือกไฟล์เสียง (.mp3, .wav, .ogg,
+            .m4a)</span>
+          <span style="font-size: 0.78rem; color: var(--text-muted);"
+            id="uploadFileNameText">รองรับการวิเคราะห์ความถี่และแปลงเป็นตัวโน้ตบนเครื่องของคุณ 100%
+            (ไม่ส่งไฟล์ออกนอกเครื่อง)</span>
+          <input type="file" id="audioFileInput" accept=".mp3,.wav,audio/mpeg,audio/wav,audio/*" style="display: none;"
+            onchange="handleAudioFileUpload(event)" />
         </label>
       </div>
 
@@ -1447,8 +1506,11 @@
 
           <div class="speed-control-wrap">
             <span>ความเร็วฝึกเล่น:</span>
-            <input type="range" class="vol-slider" id="extractSpeedSlider" min="0.5" max="1.5" step="0.05" value="1.0" style="width: 120px;" oninput="updateExtractSpeed(this.value)" />
-            <span style="font-family: 'JetBrains Mono', monospace; font-weight: 700; color: var(--copper-light); min-width: 44px;" id="extractSpeedVal">1.00x</span>
+            <input type="range" class="vol-slider" id="extractSpeedSlider" min="0.5" max="1.5" step="0.05" value="1.0"
+              style="width: 120px;" oninput="updateExtractSpeed(this.value)" />
+            <span
+              style="font-family: 'JetBrains Mono', monospace; font-weight: 700; color: var(--copper-light); min-width: 44px;"
+              id="extractSpeedVal">1.00x</span>
           </div>
         </div>
 
@@ -1522,7 +1584,8 @@
       <div class="volume-control-strip">
         <button class="vol-btn" onclick="changeVolume(-5)">🔉 -</button>
         <div class="vol-slider-wrap">
-          <input type="range" class="vol-slider" id="volSlider" min="0" max="100" value="85" oninput="setVolume(this.value)">
+          <input type="range" class="vol-slider" id="volSlider" min="0" max="100" value="85"
+            oninput="setVolume(this.value)">
         </div>
         <button class="vol-btn" onclick="changeVolume(5)">🔊 +</button>
         <span class="vol-text" id="volText">85%</span>
@@ -1531,7 +1594,7 @@
 
     <!-- CHORDS & STRUM PLATE -->
     <div class="chords-and-plate-grid">
-      
+
       <!-- CHORD PADS (4x3) -->
       <section class="panel-card">
         <div class="card-header-line">
@@ -1554,11 +1617,9 @@
           <div class="active-chord-big" id="activeChordNameDisplay">C</div>
         </div>
 
-        <div class="strum-plate" id="strumPlate" 
-             onpointerdown="handleStrumPlateDown(event)" 
-             onpointermove="handleStrumPlateMove(event)" 
-             onpointerup="handleStrumPlateUp()" 
-             onpointerleave="handleStrumPlateUp()">
+        <div class="strum-plate" id="strumPlate" onpointerdown="handleStrumPlateDown(event)"
+          onpointermove="handleStrumPlateMove(event)" onpointerup="handleStrumPlateUp()"
+          onpointerleave="handleStrumPlateUp()">
           <div class="strum-plate-icon">⚡</div>
           <div class="strum-plate-title">STRUM PLATE</div>
           <div class="strum-plate-desc">ปัดนิ้วขึ้น-ลง เพื่อดีดคอร์ด (หรือกด Spacebar)</div>
@@ -1588,13 +1649,17 @@
       <div class="piano-toolbar">
         <div class="card-title">🎹 61-Key Piano (เปียโน 61 คีย์ C2–C7)</div>
         <div class="piano-octave-jumps">
+          <button class="piano-jump-btn active" id="btnPianoKeyMode" onclick="togglePianoKeyMode()">⌨️ คีย์บอร์ด: กดคอร์ด</button>
           <button class="piano-jump-btn" onclick="scrollPianoToNote('C2')">C2</button>
           <button class="piano-jump-btn" onclick="scrollPianoToNote('C3')">C3</button>
-          <button class="piano-jump-btn active" onclick="scrollPianoToNote('C4')">C4 (กลาง)</button>
+          <button class="piano-jump-btn" onclick="scrollPianoToNote('C4')">C4 (กลาง)</button>
           <button class="piano-jump-btn" onclick="scrollPianoToNote('C5')">C5</button>
           <button class="piano-jump-btn" onclick="scrollPianoToNote('C6')">C6</button>
           <button class="piano-jump-btn" id="btnPianoSustain" onclick="togglePianoSustain()">Sustain: ON</button>
         </div>
+      </div>
+      <div id="pianoShortcutGuide" style="display:none; font-size:0.75rem; color:#e9d5ff; background:rgba(168,85,247,0.14); border:1px solid rgba(192,132,252,0.35); border-radius:8px; padding:6px 10px; margin-bottom:10px;">
+        🎹 <strong>โหมดกดโน้ตเดี่ยว:</strong> แถวล่าง <kbd>Z</kbd><kbd>X</kbd><kbd>C</kbd><kbd>V</kbd><kbd>B</kbd><kbd>N</kbd><kbd>M</kbd> (คีย์ขาว) / <kbd>S</kbd><kbd>D</kbd><kbd>G</kbd><kbd>H</kbd><kbd>J</kbd> (คีย์ดำ) • แถวบน <kbd>Q</kbd><kbd>W</kbd><kbd>E</kbd><kbd>R</kbd><kbd>T</kbd><kbd>Y</kbd><kbd>U</kbd><kbd>I</kbd><kbd>O</kbd><kbd>P</kbd> • กด <kbd>[</kbd> / <kbd>]</kbd> เลื่อน Octave (<span id="pianoOctaveLabel">C4</span>)
       </div>
       <div class="piano-scroll-wrap" id="pianoScrollWrap">
         <div class="piano-keyboard" id="pianoKeyboardContainer">
@@ -1614,9 +1679,12 @@
         </div>
 
         <div class="mode-tabs">
-          <button class="mode-tab-btn active" id="tabModeManual" onclick="switchPlayMode('manual')">ดีดเอง (Manual)</button>
-          <button class="mode-tab-btn" id="tabModeArpeggio" onclick="switchPlayMode('arpeggio')">เกากีต้าร์ (Arpeggio)</button>
-          <button class="mode-tab-btn" id="tabModeAuto" onclick="switchPlayMode('auto')">จังหวะออโต้ (Auto-Strum)</button>
+          <button class="mode-tab-btn active" id="tabModeManual" onclick="switchPlayMode('manual')">ดีดเอง
+            (Manual)</button>
+          <button class="mode-tab-btn" id="tabModeArpeggio" onclick="switchPlayMode('arpeggio')">เกากีต้าร์
+            (Arpeggio)</button>
+          <button class="mode-tab-btn" id="tabModeAuto" onclick="switchPlayMode('auto')">จังหวะออโต้
+            (Auto-Strum)</button>
         </div>
 
         <!-- MANUAL SETTINGS -->
@@ -1628,9 +1696,11 @@
           </div>
           <div style="display:flex; justify-content:space-between; align-items:center; margin-top:8px;">
             <span style="font-size:0.8rem; color:var(--text-muted);">ความเร็วปัดสาย (Strum Speed):</span>
-            <span style="font-family:'JetBrains Mono'; font-size:0.82rem; color:var(--text-accent);" id="strumSpeedDisplay">35 ms</span>
+            <span style="font-family:'JetBrains Mono'; font-size:0.82rem; color:var(--text-accent);"
+              id="strumSpeedDisplay">35 ms</span>
           </div>
-          <input type="range" class="vol-slider" id="strumSpeedSlider" min="15" max="75" value="35" oninput="updateStrumSpeed(this.value)">
+          <input type="range" class="vol-slider" id="strumSpeedSlider" min="0" max="75" value="35"
+            oninput="updateStrumSpeed(this.value)">
         </div>
 
         <!-- ARPEGGIO SETTINGS -->
@@ -1640,7 +1710,8 @@
             <button class="btn-pill" id="btnArp2" onclick="setArpeggioPattern('travis')">สลับเบส (Travis)</button>
             <button class="btn-pill" id="btnArp3" onclick="setArpeggioPattern('roll')">เกาขึ้น-ลง (Roll)</button>
           </div>
-          <p style="font-size:0.75rem; color:var(--text-muted); margin-top:6px;" id="arpPatternDesc">P-I-M-A-M-I: เกาสายไล่ตามลำดับอย่างต่อเนื่องและกังวาน</p>
+          <p style="font-size:0.75rem; color:var(--text-muted); margin-top:6px;" id="arpPatternDesc">P-I-M-A-M-I:
+            เกาสายไล่ตามลำดับอย่างต่อเนื่องและกังวาน</p>
         </div>
 
         <!-- AUTO-STRUM SETTINGS -->
@@ -1650,7 +1721,8 @@
             <button class="btn-pill" id="btnRhythmRock" onclick="setAutoPattern('rock')">Rock (8 Beats)</button>
             <button class="btn-pill" id="btnRhythmBallad" onclick="setAutoPattern('ballad')">Ballad (ช้าๆ)</button>
           </div>
-          <p style="font-size:0.75rem; color:var(--text-muted); margin-top:6px;" id="autoPatternDesc">Pop: ลง - ลง - ขึ้น - ขึ้น - ลง - ขึ้น จังหวะยอดนิยม</p>
+          <p style="font-size:0.75rem; color:var(--text-muted); margin-top:6px;" id="autoPatternDesc">Pop: ลง - ลง -
+            ขึ้น - ขึ้น - ลง - ขึ้น จังหวะยอดนิยม</p>
         </div>
       </section>
 
@@ -1673,7 +1745,8 @@
 
         <div class="tempo-slider-wrap">
           <span style="font-size:0.8rem; color:var(--text-muted);">TEMPO / BPM:</span>
-          <input type="range" class="tempo-slider" id="tempoSlider" min="60" max="160" value="100" oninput="updateBpm(this.value)">
+          <input type="range" class="tempo-slider" id="tempoSlider" min="60" max="160" value="100"
+            oninput="updateBpm(this.value)">
           <span class="tempo-display-box" id="bpmDisplay">100 BPM</span>
         </div>
 
@@ -1689,7 +1762,9 @@
 
     <!-- FOOTER HINTS -->
     <footer class="app-footer">
-      <div class="hint-item">คอร์ด: <kbd>A</kbd> C • <kbd>S</kbd> G • <kbd>D</kbd> Am • <kbd>F</kbd> F • <kbd>G</kbd> Dm • <kbd>H</kbd> Em • <kbd>J</kbd> D • <kbd>K</kbd> A • <kbd>L</kbd> E • <kbd>Z</kbd> G7 • <kbd>X</kbd> C7 • <kbd>C</kbd> Bb</div>
+      <div class="hint-item">คอร์ด: <kbd>A</kbd> C • <kbd>S</kbd> G • <kbd>D</kbd> Am • <kbd>F</kbd> F • <kbd>G</kbd> Dm
+        • <kbd>H</kbd> Em • <kbd>J</kbd> D • <kbd>K</kbd> A • <kbd>L</kbd> E • <kbd>Z</kbd> G7 • <kbd>X</kbd> C7 •
+        <kbd>C</kbd> Bb</div>
       <div class="hint-item"><kbd>Spacebar</kbd> ดีดคอร์ด</div>
       <div class="hint-item"><kbd>↓</kbd> ดีดลง • <kbd>↑</kbd> ดีดขึ้น</div>
       <div class="hint-item"><kbd>+</kbd>/<kbd>-</kbd> ปรับเสียง</div>
@@ -1848,6 +1923,8 @@
       audioUnlocked: false,
       instrument: 'guitar',        // 'guitar' | 'ukulele' | 'piano'
       pianoSustain: true,
+      pianoKeyMode: 'chords',      // 'chords' | 'notes'
+      pianoBaseOctave: 4,          // C4 default base octave for single-note keyboard mode
       volume: 85,                  // 0..100%
       currentChord: CHORDS[0],     // คอร์ด C
       queuedChord: null,
@@ -1971,7 +2048,7 @@
       if (!ctx) return;
 
       if (ctx.state === 'suspended') {
-        try { await ctx.resume(); } catch (e) {}
+        try { await ctx.resume(); } catch (e) { }
       }
 
       state.audioUnlocked = true;
@@ -2103,7 +2180,7 @@
       const ctx = initNativeAudioEngine();
       if (!ctx) return;
 
-      if (ctx.state === 'suspended') ctx.resume().catch(() => {});
+      if (ctx.state === 'suspended') ctx.resume().catch(() => { });
       if (!state.audioUnlocked) {
         state.audioUnlocked = true;
         const btn = document.getElementById('btnAudioUnlock');
@@ -2230,7 +2307,7 @@
             gainNode.gain.cancelScheduledValues(now);
             gainNode.gain.setValueAtTime(gainNode.gain.value, now);
             gainNode.gain.exponentialRampToValueAtTime(0.0001, now + 0.025);
-          } catch (e) {}
+          } catch (e) { }
         }
       });
 
@@ -2337,8 +2414,8 @@
 
       activeStrings.forEach((item, strokeIndex) => {
         const stringDelay = baseDelaySec + (strokeIndex * speedSec);
-        let vel = direction === 'down' 
-          ? (strokeIndex === 0 ? 0.95 : 0.85) 
+        let vel = direction === 'down'
+          ? (strokeIndex === 0 ? 0.95 : 0.85)
           : (strokeIndex === 0 ? 0.88 : 0.78);
 
         playPhysicalPluck(item.index, item.note, stringDelay, vel);
@@ -2593,6 +2670,29 @@
       state.pianoSustain = !state.pianoSustain;
       const btn = document.getElementById('btnPianoSustain');
       if (btn) btn.textContent = `Sustain: ${state.pianoSustain ? 'ON' : 'OFF'}`;
+    }
+
+    /** สลับโหมดคีย์บอร์ดเปียโน: กดคอร์ด (A-L, Z-C) vs กดโน้ตเดี่ยว (Do-Re-Mi) */
+    function togglePianoKeyMode() {
+      state.pianoKeyMode = (state.pianoKeyMode === 'chords') ? 'notes' : 'chords';
+      const isNotes = (state.pianoKeyMode === 'notes');
+      const btn = document.getElementById('btnPianoKeyMode');
+      const guide = document.getElementById('pianoShortcutGuide');
+
+      if (btn) {
+        btn.textContent = isNotes ? '⌨️ คีย์บอร์ด: กดโน้ตเดี่ยว (Do-Re-Mi)' : '⌨️ คีย์บอร์ด: กดคอร์ด';
+        btn.classList.toggle('active', !isNotes);
+      }
+      if (guide) {
+        guide.style.display = isNotes ? 'block' : 'none';
+      }
+    }
+
+    function shiftPianoOctave(delta) {
+      state.pianoBaseOctave = Math.max(2, Math.min(5, state.pianoBaseOctave + delta));
+      const lbl = document.getElementById('pianoOctaveLabel');
+      if (lbl) lbl.textContent = `C${state.pianoBaseOctave}`;
+      scrollPianoToNote(`C${state.pianoBaseOctave}`);
     }
 
     /* ==========================================================================
@@ -2882,11 +2982,50 @@
       'KEYO': 'E', 'O': 'E'
     };
 
+    // แผนที่คีย์บอร์ดสำหรับโหมดกดโน้ตเดี่ยวบนเปียโน (2 Octaves: แถวล่าง Z-M + แถวบน Q-P)
+    const PIANO_KEY_TO_SEMITONE = {
+      // Octave ล่าง (เริ่มที่ C ของ pianoBaseOctave)
+      'KEYZ': 0,  'KEYS': 1,  'KEYX': 2,  'KEYD': 3,  'KEYC': 4,
+      'KEYV': 5,  'KEYG': 6,  'KEYB': 7,  'KEYH': 8,  'KEYN': 9,  'KEYJ': 10, 'KEYM': 11,
+      'COMMA': 12,
+      // Octave บน (+1 Octave)
+      'KEYQ': 12, 'DIGIT2': 13, 'KEYW': 14, 'DIGIT3': 15, 'KEYE': 16,
+      'KEYR': 17, 'DIGIT5': 18, 'KEYT': 19, 'DIGIT6': 20, 'KEYY': 21, 'DIGIT7': 22, 'KEYU': 23,
+      'KEYI': 24, 'DIGIT9': 25, 'KEYO': 26, 'DIGIT0': 27, 'KEYP': 28
+    };
+
     window.addEventListener('keydown', (e) => {
       if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
 
       const codeUpper = (e.code || '').toUpperCase();
       const keyUpper = (e.key || '').toUpperCase();
+
+      // โหมดเปียโนกดโน้ตเดี่ยว (Do-Re-Mi)
+      if (state.instrument === 'piano' && state.pianoKeyMode === 'notes') {
+        if (codeUpper === 'BRACKETLEFT' || e.key === '[') {
+          e.preventDefault();
+          shiftPianoOctave(-1);
+          return;
+        }
+        if (codeUpper === 'BRACKETRIGHT' || e.key === ']') {
+          e.preventDefault();
+          shiftPianoOctave(1);
+          return;
+        }
+
+        if (PIANO_KEY_TO_SEMITONE[codeUpper] !== undefined) {
+          e.preventDefault();
+          if (e.repeat) return; // ป้องกันเสียงรัวเวลาแช่ปุ่ม
+          const semitoneOffset = PIANO_KEY_TO_SEMITONE[codeUpper];
+          const midi = (state.pianoBaseOctave + 1) * 12 + semitoneOffset;
+          if (midi >= 36 && midi <= 96) {
+            const nName = NOTE_NAMES_SHARP[midi % 12];
+            const oct = Math.floor(midi / 12) - 1;
+            playPhysicalPluck(0, `${nName}${oct}`, 0, 0.88);
+          }
+          return;
+        }
+      }
 
       // ตรวจสอบคอร์ดลัด (ตรวจทั้ง e.code และ e.key เพื่อรองรับทั้งแป้นพิมพ์ไทยและอังกฤษ)
       const chordId = KEY_TO_CHORD[codeUpper] || KEY_TO_CHORD[keyUpper];
@@ -2999,7 +3138,7 @@
 
       try {
         const ctx = initNativeAudioEngine();
-        if (ctx && ctx.state === 'suspended') ctx.resume().catch(() => {});
+        if (ctx && ctx.state === 'suspended') ctx.resume().catch(() => { });
 
         const arrayBuf = await file.arrayBuffer();
         const audioBuffer = await ctx.decodeAudioData(arrayBuf);
@@ -3018,7 +3157,7 @@
       if (badge) badge.textContent = 'กำลังสร้างและแกะโน้ตเพลงตัวอย่าง...';
 
       const ctx = initNativeAudioEngine();
-      if (ctx && ctx.state === 'suspended') ctx.resume().catch(() => {});
+      if (ctx && ctx.state === 'suspended') ctx.resume().catch(() => { });
 
       // ลำดับโน้ตตัวอย่างทางคอร์ด C - G - Am - F (8 วินาที)
       const demoSequence = [
@@ -3374,4 +3513,5 @@
     }
   </script>
 </body>
+
 </html>
