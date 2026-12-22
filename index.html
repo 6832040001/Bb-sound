@@ -1424,6 +1424,183 @@
       font-size: 0.62rem;
       color: var(--text-dim);
     }
+
+    /* ==========================================================================
+       KARAOKE STUDIO (โซนคาราโอเกะ)
+       ========================================================================== */
+    .karaoke-card {
+      background: linear-gradient(155deg, #181424 0%, #11131b 100%);
+      border: 1.5px solid rgba(236, 72, 153, 0.35);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .karaoke-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .karaoke-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .karaoke-badge {
+      font-size: 0.72rem;
+      padding: 3px 10px;
+      border-radius: 12px;
+      background: rgba(236, 72, 153, 0.16);
+      border: 1px solid rgba(236, 72, 153, 0.45);
+      color: #f9a8d4;
+      font-weight: 600;
+    }
+
+    .karaoke-screen {
+      background: radial-gradient(circle at 50% 30%, rgba(236, 72, 153, 0.14), #090a0f 75%);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: var(--radius-md);
+      padding: 24px 16px;
+      min-height: 150px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 10px;
+    }
+
+    .karaoke-chord-pill {
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 800;
+      padding: 3px 12px;
+      border-radius: 20px;
+      background: rgba(245, 158, 11, 0.2);
+      border: 1px solid rgba(245, 158, 11, 0.5);
+      color: #fbbf24;
+      cursor: pointer;
+    }
+
+    .karaoke-lyric-current {
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: #fff;
+      text-shadow: 0 0 18px rgba(236, 72, 153, 0.55);
+      line-height: 1.4;
+    }
+
+    .karaoke-lyric-next {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      opacity: 0.75;
+    }
+
+    .karaoke-controls-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    @media (max-width: 720px) {
+      .karaoke-controls-grid {
+        grid-template-columns: 1fr;
+      }
+      .karaoke-lyric-current {
+        font-size: 1.15rem;
+      }
+    }
+
+    .karaoke-sub-box {
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .karaoke-btn-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .k-btn {
+      background: var(--bg-card);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 9px;
+      padding: 8px 13px;
+      color: #fff;
+      font-family: 'Prompt', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s;
+    }
+
+    .k-btn:active {
+      transform: scale(0.96);
+    }
+
+    .k-btn.k-pink {
+      background: linear-gradient(135deg, #ec4899, #be185d);
+      border-color: #f472b6;
+    }
+
+    .k-btn.k-green {
+      background: linear-gradient(135deg, #10b981, #059669);
+      border-color: #34d399;
+    }
+
+    .k-btn.k-active {
+      background: linear-gradient(135deg, #8b5cf6, #6d28d9);
+      border-color: #c4b5fd;
+      box-shadow: 0 0 12px rgba(139, 92, 246, 0.4);
+    }
+
+    .k-btn.k-rec-on {
+      background: linear-gradient(135deg, #ef4444, #b91c1c);
+      border-color: #fca5a5;
+      animation: pulseQueued 1s infinite;
+    }
+
+    .karaoke-slider-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .karaoke-lrc-textarea {
+      width: 100%;
+      min-height: 92px;
+      background: #0a0c10;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 8px;
+      padding: 8px 10px;
+      color: #e2e8f0;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      resize: vertical;
+      outline: none;
+    }
   </style>
 </head>
 
@@ -1780,6 +1957,105 @@
       </section>
 
     </div>
+
+    <!-- ==========================================================================
+         KARAOKE STUDIO (โซนคาราโอเกะ: ตัดเสียงร้อง + เนื้อเพลงซิงค์ + ไมค์สด)
+         ========================================================================== -->
+    <section class="karaoke-card" id="karaokeSection">
+      <div class="karaoke-header">
+        <div class="karaoke-title">
+          <span>🎤</span>
+          <span>โซนคาราโอเกะ (Karaoke Studio)</span>
+        </div>
+        <span class="karaoke-badge" id="karaokeStatusBadge">พร้อมร้องเพลง</span>
+      </div>
+
+      <!-- จอแสดงเนื้อเพลง + คอร์ดแบบเรียลไทม์ -->
+      <div class="karaoke-screen">
+        <div class="karaoke-chord-pill" id="karaokeChordBadge" onclick="triggerManualStrum('down')" title="คลิกเพื่อดีดคอร์ดนี้">คอร์ด: C</div>
+        <div class="karaoke-lyric-current" id="karaokeLyricCurrent">กด "🎵 โหลดเพลงตัวอย่าง" หรืออัปโหลดไฟล์ .mp3 / .wav เพื่อเริ่มร้อง</div>
+        <div class="karaoke-lyric-next" id="karaokeLyricNext">รองรับการตัดเสียงร้อง (Vocal Remover) + ไมค์ร้องสด + เอคโค่</div>
+      </div>
+
+      <!-- แถบเล่นเพลง & เวลา -->
+      <div class="karaoke-sub-box">
+        <div class="karaoke-btn-row">
+          <label class="k-btn" style="cursor:pointer;">
+            <span>📁 เลือกเพลง (.mp3/.wav)</span>
+            <input type="file" id="karaokeAudioInput" accept=".mp3,.wav,audio/mpeg,audio/wav,audio/*" style="display:none;" onchange="handleKaraokeFileUpload(event)" />
+          </label>
+          <button class="k-btn k-pink" onclick="loadKaraokeDemo()">🎵 โหลดเพลงตัวอย่าง (Demo)</button>
+          <button class="k-btn k-green" id="btnKaraokePlay" onclick="toggleKaraokePlayback()">▶ เล่นเพลง</button>
+          <button class="k-btn" onclick="stopKaraokePlayback()">⏹ หยุด</button>
+          <button class="k-btn" id="btnVocalRemover" onclick="toggleKaraokeVocalRemover()">✂️ ตัดเสียงร้อง: OFF</button>
+        </div>
+
+        <div class="karaoke-slider-row">
+          <span id="karaokeTimeCurr" style="font-family:'JetBrains Mono'; min-width:42px;">0:00</span>
+          <input type="range" class="vol-slider" id="karaokeSeekSlider" min="0" max="100" value="0" step="0.1" oninput="seekKaraokeTime(this.value)" />
+          <span id="karaokeTimeTotal" style="font-family:'JetBrains Mono'; min-width:42px;">0:00</span>
+        </div>
+      </div>
+
+      <!-- แผงควบคุมไมโครโฟน & เนื้อเพลง (.lrc) -->
+      <div class="karaoke-controls-grid">
+
+        <!-- ซ้าย: ไมโครโฟนสด + เอคโค่ + อัดเสียง -->
+        <div class="karaoke-sub-box">
+          <div style="font-size:0.84rem; font-weight:700; color:#f9a8d4;">🎙️ ไมโครโฟนร้องสด & อัดเสียง</div>
+          <div class="karaoke-btn-row">
+            <button class="k-btn" id="btnKaraokeMic" onclick="toggleKaraokeMic()">🎙️ เปิดไมค์ร้องสด</button>
+            <button class="k-btn" id="btnKaraokeRecord" onclick="toggleKaraokeRecord()">⏺️ อัดเสียงร้อง</button>
+            <a id="karaokeDownloadLink" style="display:none; font-size:0.8rem; color:#34d399; font-weight:700; text-decoration:underline;">⬇ ดาวน์โหลดเสียงที่อัด</a>
+          </div>
+
+          <div class="karaoke-slider-row">
+            <span style="min-width:68px;">เสียงเพลง:</span>
+            <input type="range" class="vol-slider" id="kMusicVol" min="0" max="100" value="80" oninput="setKaraokeMusicVol(this.value)" />
+            <span id="kMusicVolVal" style="font-family:'JetBrains Mono'; min-width:36px;">80%</span>
+          </div>
+
+          <div class="karaoke-slider-row">
+            <span style="min-width:68px;">เสียงไมค์:</span>
+            <input type="range" class="vol-slider" id="kMicVol" min="0" max="150" value="100" oninput="setKaraokeMicVol(this.value)" />
+            <span id="kMicVolVal" style="font-family:'JetBrains Mono'; min-width:36px;">100%</span>
+          </div>
+
+          <div class="karaoke-slider-row">
+            <span style="min-width:68px;">Echo/ก้อง:</span>
+            <input type="range" class="vol-slider" id="kMicEcho" min="0" max="70" value="25" oninput="setKaraokeEcho(this.value)" />
+            <span id="kMicEchoVal" style="font-family:'JetBrains Mono'; min-width:36px;">25%</span>
+          </div>
+
+          <div class="karaoke-slider-row">
+            <span style="min-width:68px;">ความเร็ว:</span>
+            <input type="range" class="vol-slider" id="kSpeedSlider" min="0.75" max="1.25" step="0.05" value="1.0" oninput="setKaraokeSpeed(this.value)" />
+            <span id="kSpeedVal" style="font-family:'JetBrains Mono'; min-width:36px;">1.00x</span>
+          </div>
+        </div>
+
+        <!-- ขวา: เนื้อเพลง (.lrc) & คอร์ด -->
+        <div class="karaoke-sub-box">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+            <span style="font-size:0.84rem; font-weight:700; color:#fbbf24;">📝 เนื้อเพลงคาราโอเกะ (.lrc)</span>
+            <div class="karaoke-btn-row">
+              <label class="k-btn" style="padding:4px 9px; font-size:0.75rem; cursor:pointer;">
+                <span>📂 นำเข้า .lrc</span>
+                <input type="file" accept=".lrc,.txt" style="display:none;" onchange="handleLrcFileUpload(event)" />
+              </label>
+              <button class="k-btn" style="padding:4px 9px; font-size:0.75rem;" onclick="applyKaraokeLyrics()">✅ อัปเดตเนื้อเพลง</button>
+            </div>
+          </div>
+          <textarea class="karaoke-lrc-textarea" id="karaokeLrcInput" placeholder="[00:00.00] [C] เนื้อเพลง...">[00:00.00] [C] เตรียมตัวให้พร้อม... (ดนตรีขึ้น)
+[00:02.00] [C] ลองกดตัดเสียงร้อง แล้วร้องตามจังหวะนี้ดูนะ
+[00:04.50] [G] เสียงดนตรีคลอเบาๆ พร้อมคอร์ดเปลี่ยนตามเวลา
+[00:07.00] [Am] จะร้องคนเดียว หรือต่อไมค์เปิด Echo ก็ได้
+[00:09.50] [F] สนุกกับโซนคาราโอเกะ บนเว็บของคุณเอง!
+[00:12.00] [C] จบท่อนตัวอย่าง — อัปโหลดเพลง .mp3 ของคุณได้เลย!</textarea>
+        </div>
+
+      </div>
+    </section>
 
     <!-- FOOTER HINTS -->
     <footer class="app-footer">
@@ -3602,12 +3878,551 @@
     }
 
     /* ==========================================================================
-       12. INITIALIZATION (ทำงานทันทีแบบ 100% FAIL-SAFE)
+       12. KARAOKE STUDIO (VOCAL REMOVER, SYNCED LYRICS, LIVE MIC & RECORDING)
+       ========================================================================== */
+    const karaokeState = {
+      buffer: null,
+      source: null,
+      isPlaying: false,
+      vocalRemover: false,
+      speed: 1.0,
+      musicVol: 80,
+      micVol: 100,
+      echoAmt: 25,
+      offsetSec: 0,
+      startedAtCtx: 0,
+      rafId: null,
+      lyrics: [],          // [{ time, chord, text }]
+      micActive: false,
+      micStream: null,
+      micSource: null,
+      isRecording: false,
+      mediaRecorder: null,
+      recordedChunks: []
+    };
+
+    // Audio nodes for Karaoke
+    let kMusicGain = null;
+    let kNormalGain = null;
+    let kVocalCutGain = null;
+    let kBassKeepGain = null;
+    let kInputNode = null;
+    let kMicGain = null;
+    let kEchoDelay = null;
+    let kEchoFeedback = null;
+    let kMixDest = null;
+
+    function initKaraokeAudioNodes() {
+      const ctx = initNativeAudioEngine();
+      if (!ctx) return null;
+      if (kInputNode) return ctx;
+
+      kInputNode = ctx.createGain();
+      kMusicGain = ctx.createGain();
+      kMusicGain.gain.setValueAtTime(karaokeState.musicVol / 100, ctx.currentTime);
+
+      const splitter = ctx.createChannelSplitter(2);
+      const merger = ctx.createChannelMerger(2);
+
+      // Path A: Normal Stereo
+      kNormalGain = ctx.createGain();
+      kNormalGain.gain.setValueAtTime(karaokeState.vocalRemover ? 0 : 1, ctx.currentTime);
+
+      // Path B: Center-Channel Vocal Remover (L - R) + Bass Bypass (L + R < 180Hz)
+      const invR = ctx.createGain();
+      invR.gain.setValueAtTime(-1, ctx.currentTime);
+      const sideSum = ctx.createGain();
+      kVocalCutGain = ctx.createGain();
+      kVocalCutGain.gain.setValueAtTime(karaokeState.vocalRemover ? 1 : 0, ctx.currentTime);
+
+      const bassLowpass = ctx.createBiquadFilter();
+      bassLowpass.type = 'lowpass';
+      bassLowpass.frequency.setValueAtTime(180, ctx.currentTime);
+      kBassKeepGain = ctx.createGain();
+      kBassKeepGain.gain.setValueAtTime(karaokeState.vocalRemover ? 0.55 : 0, ctx.currentTime);
+
+      kInputNode.connect(splitter);
+
+      // Normal Stereo wiring
+      splitter.connect(merger, 0, 0);
+      splitter.connect(merger, 1, 1);
+      merger.connect(kNormalGain);
+      kNormalGain.connect(kMusicGain);
+
+      // Vocal Remover wiring (L - R)
+      splitter.connect(sideSum, 0);
+      splitter.connect(invR, 1);
+      invR.connect(sideSum);
+      sideSum.connect(kVocalCutGain);
+      kVocalCutGain.connect(kMusicGain);
+
+      // Bass Keeper wiring (L + R -> 180Hz lowpass)
+      splitter.connect(bassLowpass, 0);
+      splitter.connect(bassLowpass, 1);
+      bassLowpass.connect(kBassKeepGain);
+      kBassKeepGain.connect(kMusicGain);
+
+      // Output to Master Compressor (zero clipping) & Recording Bus
+      kMusicGain.connect(masterCompressor);
+
+      try {
+        kMixDest = ctx.createMediaStreamDestination();
+        kMusicGain.connect(kMixDest);
+      } catch (e) {}
+
+      return ctx;
+    }
+
+    function formatTimeMMSS(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return `${m}:${r < 10 ? '0' : ''}${r}`;
+    }
+
+    /** โหลดไฟล์เพลง .mp3 / .wav เข้าโซนคาราโอเกะ */
+    async function handleKaraokeFileUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+
+      stopKaraokePlayback();
+      const badge = document.getElementById('karaokeStatusBadge');
+      if (badge) badge.textContent = `กำลังโหลด: ${file.name}...`;
+
+      try {
+        const ctx = initKaraokeAudioNodes();
+        if (ctx && ctx.state === 'suspended') ctx.resume().catch(() => {});
+        const buf = await file.arrayBuffer();
+        karaokeState.buffer = await ctx.decodeAudioData(buf);
+        karaokeState.offsetSec = 0;
+
+        document.getElementById('karaokeSeekSlider').max = karaokeState.buffer.duration;
+        document.getElementById('karaokeTimeTotal').textContent = formatTimeMMSS(karaokeState.buffer.duration);
+        document.getElementById('karaokeTimeCurr').textContent = '0:00';
+        if (badge) badge.textContent = `พร้อมร้อง: ${file.name}`;
+      } catch (e) {
+        if (badge) badge.textContent = 'ไม่สามารถอ่านไฟล์เสียงนี้ได้';
+      }
+    }
+
+    /** สร้างเพลงตัวอย่าง Stereo Backing Track + Center Vocal Guide สำหรับทดสอบตัดเสียงร้อง */
+    async function loadKaraokeDemo() {
+      stopKaraokePlayback();
+      const badge = document.getElementById('karaokeStatusBadge');
+      if (badge) badge.textContent = 'กำลังสร้างเพลงตัวอย่างคาราโอเกะ...';
+
+      const ctx = initKaraokeAudioNodes();
+      if (ctx && ctx.state === 'suspended') ctx.resume().catch(() => {});
+
+      const sampleRate = 22050;
+      const duration = 14.5;
+      const offCtx = new OfflineAudioContext(2, Math.floor(sampleRate * duration), sampleRate);
+
+      // ทางคอร์ด C - G - Am - F - C (Stereo: แพนซ้าย-ขวาเล็กน้อยเพื่อให้คงอยู่ตอนตัดเสียงร้อง)
+      const prog = [
+        { t: 0.0, dur: 4.4, notes: ['C3', 'E3', 'G3', 'C4'], bass: 'C2' },
+        { t: 4.5, dur: 2.4, notes: ['G2', 'B2', 'D3', 'G3'], bass: 'G2' },
+        { t: 7.0, dur: 2.4, notes: ['A2', 'C3', 'E3', 'A3'], bass: 'A2' },
+        { t: 9.5, dur: 2.4, notes: ['F2', 'A2', 'C3', 'F3'], bass: 'F2' },
+        { t: 12.0, dur: 2.4, notes: ['C3', 'E3', 'G3', 'C4'], bass: 'C2' }
+      ];
+
+      prog.forEach(blk => {
+        // Stereo Chord Pad
+        blk.notes.forEach((n, idx) => {
+          const osc = offCtx.createOscillator();
+          const g = offCtx.createGain();
+          const pan = offCtx.createStereoPanner();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(noteNameToFreq(n), blk.t);
+          pan.pan.setValueAtTime(idx % 2 === 0 ? -0.55 : 0.55, blk.t);
+
+          g.gain.setValueAtTime(0.001, blk.t);
+          g.gain.linearRampToValueAtTime(0.14, blk.t + 0.08);
+          g.gain.exponentialRampToValueAtTime(0.001, blk.t + blk.dur);
+
+          osc.connect(g);
+          g.connect(pan);
+          pan.connect(offCtx.destination);
+          osc.start(blk.t);
+          osc.stop(blk.t + blk.dur + 0.02);
+        });
+
+        // Warm Bass
+        const bOsc = offCtx.createOscillator();
+        const bGain = offCtx.createGain();
+        bOsc.type = 'sine';
+        bOsc.frequency.setValueAtTime(noteNameToFreq(blk.bass), blk.t);
+        bGain.gain.setValueAtTime(0.001, blk.t);
+        bGain.gain.linearRampToValueAtTime(0.22, blk.t + 0.04);
+        bGain.gain.exponentialRampToValueAtTime(0.001, blk.t + blk.dur);
+        bOsc.connect(bGain);
+        bGain.connect(offCtx.destination);
+        bOsc.start(blk.t);
+        bOsc.stop(blk.t + blk.dur + 0.02);
+      });
+
+      // Center-Panned "Lead Vocal Guide" (L = R เท่ากันเป๊ะ -> จะหายไปเมื่อกดตัดเสียงร้อง!)
+      const vocalGuide = [
+        { t: 2.0, n: 'E4', d: 0.5 }, { t: 2.6, n: 'G4', d: 0.5 }, { t: 3.2, n: 'E4', d: 0.6 }, { t: 3.9, n: 'C4', d: 0.5 },
+        { t: 4.6, n: 'D4', d: 0.6 }, { t: 5.3, n: 'G4', d: 0.6 }, { t: 6.0, n: 'B3', d: 0.7 },
+        { t: 7.1, n: 'C4', d: 0.5 }, { t: 7.7, n: 'E4', d: 0.6 }, { t: 8.4, n: 'A4', d: 0.8 },
+        { t: 9.6, n: 'F4', d: 0.5 }, { t: 10.2, n: 'E4', d: 0.5 }, { t: 10.8, n: 'D4', d: 0.8 },
+        { t: 12.1, n: 'C4', d: 1.6 }
+      ];
+      vocalGuide.forEach(v => {
+        const osc = offCtx.createOscillator();
+        const g = offCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(noteNameToFreq(v.n), v.t);
+        g.gain.setValueAtTime(0.001, v.t);
+        g.gain.linearRampToValueAtTime(0.24, v.t + 0.04);
+        g.gain.exponentialRampToValueAtTime(0.001, v.t + v.d);
+        osc.connect(g);
+        g.connect(offCtx.destination); // Equal L & R (Center)
+        osc.start(v.t);
+        osc.stop(v.t + v.d + 0.02);
+      });
+
+      karaokeState.buffer = await offCtx.startRendering();
+      karaokeState.offsetSec = 0;
+      applyKaraokeLyrics();
+
+      document.getElementById('karaokeSeekSlider').max = karaokeState.buffer.duration;
+      document.getElementById('karaokeTimeTotal').textContent = formatTimeMMSS(karaokeState.buffer.duration);
+      document.getElementById('karaokeTimeCurr').textContent = '0:00';
+      if (badge) badge.textContent = 'พร้อมร้อง: Demo Backing Track';
+
+      toggleKaraokePlayback();
+    }
+
+    function toggleKaraokePlayback() {
+      if (!karaokeState.buffer) {
+        loadKaraokeDemo();
+        return;
+      }
+      if (karaokeState.isPlaying) {
+        pauseKaraokePlayback();
+      } else {
+        startKaraokePlayback();
+      }
+    }
+
+    function startKaraokePlayback() {
+      const ctx = initKaraokeAudioNodes();
+      if (!ctx || !karaokeState.buffer) return;
+      if (ctx.state === 'suspended') ctx.resume().catch(() => {});
+
+      if (karaokeState.source) {
+        try { karaokeState.source.stop(); } catch (e) {}
+      }
+
+      const src = ctx.createBufferSource();
+      src.buffer = karaokeState.buffer;
+      src.playbackRate.setValueAtTime(karaokeState.speed, ctx.currentTime);
+      src.connect(kInputNode);
+
+      const startPos = Math.min(karaokeState.offsetSec, Math.max(0, karaokeState.buffer.duration - 0.05));
+      src.start(0, startPos);
+
+      karaokeState.source = src;
+      karaokeState.startedAtCtx = ctx.currentTime;
+      karaokeState.isPlaying = true;
+
+      const btn = document.getElementById('btnKaraokePlay');
+      if (btn) btn.textContent = '⏸ พักเพลง';
+
+      src.onended = () => {
+        if (karaokeState.isPlaying) {
+          stopKaraokePlayback();
+        }
+      };
+
+      updateKaraokeLoop();
+    }
+
+    function pauseKaraokePlayback() {
+      if (!karaokeState.isPlaying || !audioCtx) return;
+      karaokeState.offsetSec += (audioCtx.currentTime - karaokeState.startedAtCtx) * karaokeState.speed;
+      karaokeState.isPlaying = false;
+      if (karaokeState.source) {
+        try { karaokeState.source.onended = null; karaokeState.source.stop(); } catch (e) {}
+        karaokeState.source = null;
+      }
+      if (karaokeState.rafId) cancelAnimationFrame(karaokeState.rafId);
+      const btn = document.getElementById('btnKaraokePlay');
+      if (btn) btn.textContent = '▶ เล่นต่อ';
+    }
+
+    function stopKaraokePlayback() {
+      karaokeState.isPlaying = false;
+      karaokeState.offsetSec = 0;
+      if (karaokeState.source) {
+        try { karaokeState.source.onended = null; karaokeState.source.stop(); } catch (e) {}
+        karaokeState.source = null;
+      }
+      if (karaokeState.rafId) cancelAnimationFrame(karaokeState.rafId);
+      const btn = document.getElementById('btnKaraokePlay');
+      if (btn) btn.textContent = '▶ เล่นเพลง';
+      const slider = document.getElementById('karaokeSeekSlider');
+      if (slider) slider.value = 0;
+      const curr = document.getElementById('karaokeTimeCurr');
+      if (curr) curr.textContent = '0:00';
+      renderLyricAtTime(0);
+    }
+
+    function seekKaraokeTime(val) {
+      const target = parseFloat(val);
+      karaokeState.offsetSec = target;
+      renderLyricAtTime(target);
+      document.getElementById('karaokeTimeCurr').textContent = formatTimeMMSS(target);
+      if (karaokeState.isPlaying) {
+        startKaraokePlayback();
+      }
+    }
+
+    function updateKaraokeLoop() {
+      if (!karaokeState.isPlaying || !audioCtx || !karaokeState.buffer) return;
+      const curr = karaokeState.offsetSec + (audioCtx.currentTime - karaokeState.startedAtCtx) * karaokeState.speed;
+      const clamped = Math.min(curr, karaokeState.buffer.duration);
+
+      document.getElementById('karaokeSeekSlider').value = clamped;
+      document.getElementById('karaokeTimeCurr').textContent = formatTimeMMSS(clamped);
+      renderLyricAtTime(clamped);
+
+      karaokeState.rafId = requestAnimationFrame(updateKaraokeLoop);
+    }
+
+    /** สลับโหมดตัดเสียงร้อง (Vocal Remover) */
+    function toggleKaraokeVocalRemover() {
+      karaokeState.vocalRemover = !karaokeState.vocalRemover;
+      const btn = document.getElementById('btnVocalRemover');
+      if (btn) {
+        btn.textContent = `✂️ ตัดเสียงร้อง: ${karaokeState.vocalRemover ? 'ON' : 'OFF'}`;
+        btn.classList.toggle('k-active', karaokeState.vocalRemover);
+      }
+
+      if (audioCtx && kNormalGain && kVocalCutGain && kBassKeepGain) {
+        const now = audioCtx.currentTime;
+        kNormalGain.gain.setTargetAtTime(karaokeState.vocalRemover ? 0 : 1, now, 0.03);
+        kVocalCutGain.gain.setTargetAtTime(karaokeState.vocalRemover ? 1 : 0, now, 0.03);
+        kBassKeepGain.gain.setTargetAtTime(karaokeState.vocalRemover ? 0.55 : 0, now, 0.03);
+      }
+    }
+
+    function setKaraokeMusicVol(val) {
+      karaokeState.musicVol = parseInt(val, 10);
+      document.getElementById('kMusicVolVal').textContent = `${karaokeState.musicVol}%`;
+      if (kMusicGain && audioCtx) {
+        kMusicGain.gain.setTargetAtTime(karaokeState.musicVol / 100, audioCtx.currentTime, 0.02);
+      }
+    }
+
+    function setKaraokeSpeed(val) {
+      if (karaokeState.isPlaying && audioCtx) {
+        karaokeState.offsetSec += (audioCtx.currentTime - karaokeState.startedAtCtx) * karaokeState.speed;
+        karaokeState.startedAtCtx = audioCtx.currentTime;
+      }
+      karaokeState.speed = parseFloat(val);
+      document.getElementById('kSpeedVal').textContent = `${karaokeState.speed.toFixed(2)}x`;
+      if (karaokeState.source && audioCtx) {
+        karaokeState.source.playbackRate.setValueAtTime(karaokeState.speed, audioCtx.currentTime);
+      }
+    }
+
+    /** ไมโครโฟนร้องสด + Echo/Reverb */
+    async function toggleKaraokeMic() {
+      const btn = document.getElementById('btnKaraokeMic');
+      const badge = document.getElementById('karaokeStatusBadge');
+
+      if (karaokeState.micActive) {
+        if (karaokeState.micSource) karaokeState.micSource.disconnect();
+        if (karaokeState.micStream) karaokeState.micStream.getTracks().forEach(t => t.stop());
+        karaokeState.micActive = false;
+        karaokeState.micStream = null;
+        karaokeState.micSource = null;
+        if (btn) {
+          btn.textContent = '🎙️ เปิดไมค์ร้องสด';
+          btn.classList.remove('k-active');
+        }
+        return;
+      }
+
+      try {
+        const ctx = initKaraokeAudioNodes();
+        if (ctx && ctx.state === 'suspended') await ctx.resume();
+
+        const stream = await navigator.mediaDevices.getUserMedia({
+          audio: { echoCancellation: false, noiseSuppression: true, autoGainControl: false }
+        });
+
+        const micSrc = ctx.createMediaStreamSource(stream);
+        kMicGain = ctx.createGain();
+        kMicGain.gain.setValueAtTime(karaokeState.micVol / 100, ctx.currentTime);
+
+        kEchoDelay = ctx.createDelay();
+        kEchoDelay.delayTime.setValueAtTime(0.26, ctx.currentTime);
+
+        kEchoFeedback = ctx.createGain();
+        kEchoFeedback.gain.setValueAtTime(karaokeState.echoAmt / 100, ctx.currentTime);
+
+        const echoTone = ctx.createBiquadFilter();
+        echoTone.type = 'lowpass';
+        echoTone.frequency.setValueAtTime(2400, ctx.currentTime);
+
+        micSrc.connect(kMicGain);
+        kMicGain.connect(masterCompressor);
+        if (kMixDest) kMicGain.connect(kMixDest);
+
+        kMicGain.connect(kEchoDelay);
+        kEchoDelay.connect(echoTone);
+        echoTone.connect(kEchoFeedback);
+        kEchoFeedback.connect(kEchoDelay);
+        echoTone.connect(masterCompressor);
+        if (kMixDest) echoTone.connect(kMixDest);
+
+        karaokeState.micStream = stream;
+        karaokeState.micSource = micSrc;
+        karaokeState.micActive = true;
+
+        if (btn) {
+          btn.textContent = '🎙️ ปิดไมค์ร้องสด';
+          btn.classList.add('k-active');
+        }
+        if (badge) badge.textContent = 'ไมค์พร้อมร้องสดแล้ว!';
+      } catch (err) {
+        if (badge) badge.textContent = 'ไม่สามารถเข้าถึงไมโครโฟนได้ (กรุณาอนุญาตสิทธิ์ Mic)';
+      }
+    }
+
+    function setKaraokeMicVol(val) {
+      karaokeState.micVol = parseInt(val, 10);
+      document.getElementById('kMicVolVal').textContent = `${karaokeState.micVol}%`;
+      if (kMicGain && audioCtx) {
+        kMicGain.gain.setTargetAtTime(karaokeState.micVol / 100, audioCtx.currentTime, 0.02);
+      }
+    }
+
+    function setKaraokeEcho(val) {
+      karaokeState.echoAmt = parseInt(val, 10);
+      document.getElementById('kMicEchoVal').textContent = `${karaokeState.echoAmt}%`;
+      if (kEchoFeedback && audioCtx) {
+        kEchoFeedback.gain.setTargetAtTime(karaokeState.echoAmt / 100, audioCtx.currentTime, 0.02);
+      }
+    }
+
+    /** อัดเสียงร้อง + ดนตรีเป็นไฟล์เสียง */
+    function toggleKaraokeRecord() {
+      const btn = document.getElementById('btnKaraokeRecord');
+      const dl = document.getElementById('karaokeDownloadLink');
+
+      if (karaokeState.isRecording && karaokeState.mediaRecorder) {
+        karaokeState.mediaRecorder.stop();
+        karaokeState.isRecording = false;
+        if (btn) {
+          btn.textContent = '⏺️ อัดเสียงร้อง';
+          btn.classList.remove('k-rec-on');
+        }
+        return;
+      }
+
+      const ctx = initKaraokeAudioNodes();
+      if (!ctx || !kMixDest || typeof MediaRecorder === 'undefined') {
+        document.getElementById('karaokeStatusBadge').textContent = 'เบราว์เซอร์นี้ไม่รองรับการอัดเสียง';
+        return;
+      }
+
+      karaokeState.recordedChunks = [];
+      try {
+        const rec = new MediaRecorder(kMixDest.stream);
+        rec.ondataavailable = (e) => {
+          if (e.data && e.data.size > 0) karaokeState.recordedChunks.push(e.data);
+        };
+        rec.onstop = () => {
+          const blob = new Blob(karaokeState.recordedChunks, { type: 'audio/webm' });
+          const url = URL.createObjectURL(blob);
+          if (dl) {
+            dl.href = url;
+            dl.download = `karaoke-recording-${Date.now()}.webm`;
+            dl.style.display = 'inline-block';
+          }
+        };
+        rec.start();
+        karaokeState.mediaRecorder = rec;
+        karaokeState.isRecording = true;
+        if (dl) dl.style.display = 'none';
+        if (btn) {
+          btn.textContent = '⏹️ หยุดอัด';
+          btn.classList.add('k-rec-on');
+        }
+      } catch (e) {
+        document.getElementById('karaokeStatusBadge').textContent = 'เริ่มอัดเสียงไม่สำเร็จ';
+      }
+    }
+
+    /** แปลงเนื้อเพลง .lrc พร้อมคอร์ด */
+    function applyKaraokeLyrics() {
+      const raw = (document.getElementById('karaokeLrcInput').value || '').split(/\r?\n/);
+      const parsed = [];
+      raw.forEach(line => {
+        const m = line.match(/\[(\d+):(\d+(?:\.\d+)?)\]\s*(.*)/);
+        if (m) {
+          const timeSec = parseInt(m[1], 10) * 60 + parseFloat(m[2]);
+          let rest = m[3].trim();
+          let chord = null;
+          const cm = rest.match(/^\[([A-Za-z0-9#b]+)\]\s*(.*)/);
+          if (cm) {
+            chord = cm[1];
+            rest = cm[2];
+          }
+          parsed.push({ time: timeSec, chord, text: rest });
+        }
+      });
+      parsed.sort((a, b) => a.time - b.time);
+      karaokeState.lyrics = parsed;
+      renderLyricAtTime(karaokeState.offsetSec || 0);
+    }
+
+    async function handleLrcFileUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const text = await file.text();
+      document.getElementById('karaokeLrcInput').value = text;
+      applyKaraokeLyrics();
+    }
+
+    function renderLyricAtTime(timeSec) {
+      const list = karaokeState.lyrics;
+      if (!list.length) return;
+
+      let idx = 0;
+      for (let i = 0; i < list.length; i++) {
+        if (timeSec >= list[i].time) idx = i;
+        else break;
+      }
+
+      const currItem = list[idx];
+      const nextItem = list[idx + 1];
+
+      const currEl = document.getElementById('karaokeLyricCurrent');
+      const nextEl = document.getElementById('karaokeLyricNext');
+      const chordEl = document.getElementById('karaokeChordBadge');
+
+      if (currEl) currEl.textContent = currItem.text || '...';
+      if (nextEl) nextEl.textContent = nextItem ? `ถัดไป: ${nextItem.text}` : '— จบเพลง —';
+      if (chordEl && currItem.chord) {
+        chordEl.textContent = `คอร์ด: ${currItem.chord}`;
+      }
+    }
+
+    /* ==========================================================================
+       13. INITIALIZATION (ทำงานทันทีแบบ 100% FAIL-SAFE)
        ========================================================================== */
     function initApp() {
       renderChordGrid();
       renderStringsMonitor();
       applyChordChange(CHORDS[0]); // เริ่มต้นที่คอร์ด C
+      applyKaraokeLyrics();
     }
 
     // ทำงานทันที
