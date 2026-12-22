@@ -1671,16 +1671,16 @@
         <div class="card-title">🎹 61-Key Piano (เปียโน 61 คีย์ C2–C7)</div>
         <div class="piano-octave-jumps">
           <button class="piano-jump-btn active" id="btnPianoKeyMode" onclick="togglePianoKeyMode()">⌨️ คีย์บอร์ด: กดคอร์ด</button>
-          <button class="piano-jump-btn" onclick="scrollPianoToNote('C2')">C2</button>
-          <button class="piano-jump-btn" onclick="scrollPianoToNote('C3')">C3</button>
-          <button class="piano-jump-btn" onclick="scrollPianoToNote('C4')">C4 (กลาง)</button>
-          <button class="piano-jump-btn" onclick="scrollPianoToNote('C5')">C5</button>
-          <button class="piano-jump-btn" onclick="scrollPianoToNote('C6')">C6</button>
+          <button class="piano-jump-btn" id="btnOct-2" onclick="selectPianoOctave(2)">C2</button>
+          <button class="piano-jump-btn" id="btnOct-3" onclick="selectPianoOctave(3)">C3</button>
+          <button class="piano-jump-btn active" id="btnOct-4" onclick="selectPianoOctave(4)">C4 (กลาง)</button>
+          <button class="piano-jump-btn" id="btnOct-5" onclick="selectPianoOctave(5)">C5</button>
+          <button class="piano-jump-btn" id="btnOct-6" onclick="selectPianoOctave(6)">C6</button>
           <button class="piano-jump-btn" id="btnPianoSustain" onclick="togglePianoSustain()">Sustain: ON</button>
         </div>
       </div>
       <div id="pianoShortcutGuide" style="display:none; font-size:0.75rem; color:#e9d5ff; background:rgba(168,85,247,0.14); border:1px solid rgba(192,132,252,0.35); border-radius:8px; padding:6px 10px; margin-bottom:10px;">
-        🎹 <strong>โหมดกดโน้ตเดี่ยว:</strong> แถวล่าง <kbd>Z</kbd><kbd>X</kbd><kbd>C</kbd><kbd>V</kbd><kbd>B</kbd><kbd>N</kbd><kbd>M</kbd> (คีย์ขาว) / <kbd>S</kbd><kbd>D</kbd><kbd>G</kbd><kbd>H</kbd><kbd>J</kbd> (คีย์ดำ) • แถวบน <kbd>Q</kbd><kbd>W</kbd><kbd>E</kbd><kbd>R</kbd><kbd>T</kbd><kbd>Y</kbd><kbd>U</kbd><kbd>I</kbd><kbd>O</kbd><kbd>P</kbd> • กด <kbd>[</kbd> / <kbd>]</kbd> เลื่อน Octave (<span id="pianoOctaveLabel">C4</span>)
+        🎹 <strong>โหมดกดโน้ตเดี่ยว:</strong> แถวล่าง <kbd>Z</kbd>–<kbd>M</kbd> / แถวบน <kbd>Q</kbd>–<kbd>P</kbd> • โซนต่ำ (<span id="pianoOctaveLabel">C4</span>): กด <kbd>Numpad 0–9</kbd> หรือกด <kbd>Shift</kbd> ค้างไว้ / คลิกปุ่ม <kbd>C2</kbd> <kbd>C3</kbd> ด้านบนเพื่อย้ายคีย์ลัด • <kbd>[</kbd> / <kbd>]</kbd> เลื่อน Octave
       </div>
       <div class="piano-scroll-wrap" id="pianoScrollWrap">
         <div class="piano-keyboard" id="pianoKeyboardContainer">
@@ -2715,13 +2715,37 @@
       updatePianoKeycapLabels();
     }
 
-    function shiftPianoOctave(delta) {
-      state.pianoBaseOctave = Math.max(2, Math.min(5, state.pianoBaseOctave + delta));
+    function selectPianoOctave(oct) {
+      const clamped = Math.max(2, Math.min(6, oct));
+      // Base octave for Z-P keys maxes at 5 so C5..E7 stays in range
+      state.pianoBaseOctave = Math.min(5, clamped);
+      for (let o = 2; o <= 6; o++) {
+        const b = document.getElementById(`btnOct-${o}`);
+        if (b) b.classList.toggle('active', o === clamped);
+      }
       const lbl = document.getElementById('pianoOctaveLabel');
       if (lbl) lbl.textContent = `C${state.pianoBaseOctave}`;
-      scrollPianoToNote(`C${state.pianoBaseOctave}`);
+      scrollPianoToNote(`C${clamped}`);
       updatePianoKeycapLabels();
     }
+
+    function shiftPianoOctave(delta) {
+      selectPianoOctave(state.pianoBaseOctave + delta);
+    }
+
+    const NUMPAD_TO_NOTE = {
+      'NUMPADDECIMAL': 'A2',
+      'NUMPAD0': 'B2',
+      'NUMPAD1': 'C3',
+      'NUMPAD2': 'D3',
+      'NUMPAD3': 'E3',
+      'NUMPAD4': 'F3',
+      'NUMPAD5': 'G3',
+      'NUMPAD6': 'A3',
+      'NUMPAD7': 'B3',
+      'NUMPAD8': 'C4',
+      'NUMPAD9': 'D4'
+    };
 
     /** แสดงป้ายตัวอักษรคีย์ลัดบนลิ่มเปียโนเมื่ออยู่ในโหมดกดโน้ตเดี่ยว */
     function updatePianoKeycapLabels() {
@@ -2730,6 +2754,19 @@
         el.textContent = '';
       });
       if (state.pianoKeyMode !== 'notes') return;
+
+      // ป้าย Numpad สำหรับโซนต่ำ (A2 - B3)
+      const numpadCaps = {
+        'A2': 'N.', 'B2': 'N0', 'C3': 'N1', 'D3': 'N2', 'E3': 'N3',
+        'F3': 'N4', 'G3': 'N5', 'A3': 'N6', 'B3': 'N7'
+      };
+      Object.keys(numpadCaps).forEach(n => {
+        const capEl = document.getElementById(`piano-cap-${n}`);
+        if (capEl) {
+          capEl.textContent = numpadCaps[n];
+          capEl.style.display = 'inline-block';
+        }
+      });
 
       const capMap = {
         0: 'Z', 1: 'S', 2: 'X', 3: 'D', 4: 'C',
@@ -3071,11 +3108,21 @@
           return;
         }
 
+        if (NUMPAD_TO_NOTE[codeUpper]) {
+          e.preventDefault();
+          if (e.repeat) return;
+          playPhysicalPluck(0, NUMPAD_TO_NOTE[codeUpper], 0, 0.88);
+          return;
+        }
+
         if (PIANO_KEY_TO_SEMITONE[codeUpper] !== undefined) {
           e.preventDefault();
           if (e.repeat) return; // ป้องกันเสียงรัวเวลาแช่ปุ่ม
           const semitoneOffset = PIANO_KEY_TO_SEMITONE[codeUpper];
-          const midi = (state.pianoBaseOctave + 1) * 12 + semitoneOffset;
+          // กด Shift ค้างไว้ = ลดลง 2 Octave ทันที (เข้าโซน C2-E3)
+          const octShift = e.shiftKey ? -2 : 0;
+          const targetOct = Math.max(2, state.pianoBaseOctave + octShift);
+          const midi = (targetOct + 1) * 12 + semitoneOffset;
           if (midi >= 36 && midi <= 96) {
             const nName = NOTE_NAMES_SHARP[midi % 12];
             const oct = Math.floor(midi / 12) - 1;
